@@ -1,0 +1,10 @@
+---
+title: Aave Integration
+description: Independent Aave V4 USDC compartments (disabled in Base Mainnet V1).
+---
+
+<Callout type="warning" title="Disabled in Base Mainnet V1">
+`globalAaveEnabled = false`, `aaveSpoke = address(0)`, and `vaultAaveConfig.enabled = false`. Calling `rebalanceAave()` returns immediately.
+</Callout>
+
+When enabled in future versions, `BrokexVault` can supply idle USDC to Aave V4 (`localReserveBps`, `maxUtilStopDepositBps`, `criticalUtilWithdrawBps`) with 100% of Vault Aave yield accruing to LPs.

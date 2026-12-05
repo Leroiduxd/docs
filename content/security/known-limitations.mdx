@@ -1,0 +1,9 @@
+---
+title: Known Limitations
+description: Documented limitations and accepted risks in V1.
+---
+
+1. **No External Audit**: Internal reviews only.
+2. **Shallow Pool Liquidity**: `NVDAc/USDC` tick depth can trigger `OracleDeviationTooHigh` on oversized trades.
+3. **Permissionless `accrueLongInterest()`**: Frequent calls slightly increase discrete compounding (bounded below $e^r$).
+4. **Centralization**: `Owner` has no timelock.

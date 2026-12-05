@@ -1,0 +1,18 @@
+---
+title: Research Overview
+description: Empirical study of tokenized equity price integrity on Base (Aerodrome, Chainlink, Yahoo Finance).
+---
+
+<Callout type="info" title="Internal Empirical Research">
+This section summarizes the empirical dataset and analysis in `aerodrome-chainlink-stocks-study/` (35 files). It is **internal research**, not an independent financial audit.
+</Callout>
+
+## Study Scope
+
+- **Assets**: `NVDAc`, `AAPLc`, `MSFTc` on Aerodrome CL (Base) vs. Chainlink Feeds vs. Yahoo Finance 5m (`prepost=True`).
+- **83-Day Hourly Grid (`83d_1h`)**: `2026-09-07` to `2026-11-29` (`1,999` hourly observations per asset; `891` live Yahoo hours).
+- **9-Day 5-Minute Swaps (`9d_5m_swaps`)**: `2026-11-20` to `2026-11-29` (`2,321` NVDA, `1,679` AAPL, `1,503` MSFT active 5m buckets).
+
+<PriceOverlayChart defaultAsset="NVDA" defaultMode="5m" />
+
+<SpreadPercentileChart />

@@ -1,0 +1,24 @@
+---
+title: Supported Markets
+description: Live and planned tokenized equity markets on Brokex.
+---
+
+## Live Market on Base Mainnet
+
+Currently, **only `NVDAc` (NVIDIA Corp. Tokenized Equity)** is registered and active on `BrokexRegistry` (`0x9fF053AD0A45AD2E237bc7E203eaa272D231F298`).
+
+| Market | Token Address | Aerodrome CL Pool | Chainlink 24/7 Feed | Status |
+|---|---|---|---|---|
+| **NVDAc** | `0xb20000000000000000000078ee7ce2fE4908108C` | `0x853F5f1B92b16714Fe6CDA67CAad0856B83C7ab9` | `0x48D9731AF6cc55b879FE76a4Bd1A6c2C0bDaf944` | **Live (LONG-Only)** |
+
+### NVDAc Risk Parameters
+
+- **Leverage**: `1.0x` to `2.0x` (`10000`–`20000` bps)
+- **Max Opening LTV**: `60%` (`6000` bps)
+- **Liquidation LTV**: `80%` (`8000` bps)
+- **Max Liquidation Slippage**: `5.00%` (`500` bps)
+- **Oracle Deviation Guard**: `2.00%` (`200` bps) against Chainlink (`86,400s` max age, `300s` TWAP)
+
+## Tracked / Demo Markets in Frontend & Indexer
+
+The frontend (`brokex-v1/frontend/src/config/markets.ts`) and backend indexer also track `AAPLc`, `MSFTc`, `GOOGLc`, `AMZNc`, `METAc`, and `TSLAc` (plus `SPCXc` in backend) for market data and research. These are **not registered** on the live Base Mainnet `BrokexRegistry` contract.

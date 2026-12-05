@@ -1,0 +1,13 @@
+---
+title: Methodology and Reproducibility
+description: Data sources, timestamp alignment, and downloadable research CSVs.
+---
+
+## Downloadable Public Datasets (`aerodrome-chainlink-stocks-study/csv/`)
+
+- [summary_spread_metrics.csv](/research/summary_spread_metrics.csv)
+- [divergence_durations.csv](/research/divergence_durations.csv)
+- [volatility_comparison.csv](/research/volatility_comparison.csv)
+- [chainlink_lag_analysis.csv](/research/chainlink_lag_analysis.csv)
+
+All timestamps are aligned in UTC using `pd.merge_asof(..., direction="backward")` for Chainlink and `resample("5min")` / `resample("1h")` for Aerodrome and Yahoo Finance (`prepost=True`).

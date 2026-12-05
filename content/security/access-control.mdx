@@ -1,0 +1,6 @@
+---
+title: Access Control
+description: Role separation, Ownable2Step, and centralization risks.
+---
+
+`Owner` (`0x22249D0e6c013aa6d7E183b56e9f31835c763Ce6`) uses `Ownable2Step` on a Ledger hardware wallet. `Operator` is `address(0)`. `Owner` can call `forceCloseLong` and `claimRevenue()` without a timelock (documented centralization risk in `SECURITY.md`).

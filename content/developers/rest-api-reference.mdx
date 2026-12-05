@@ -1,0 +1,12 @@
+---
+title: REST API Reference
+description: Fastify REST API endpoints exposed by brokex-v1/backend/.
+---
+
+All endpoints are `GET` routes returning BigInt-safe JSON:
+- `GET /health` & `GET /api/v1/health`
+- `GET /api/v1/vault/overview`, `/balance-sheet`, `/liquidity`, `/history`, `/holders`, `/operations`
+- `GET /api/v1/fifo/overview`, `/queue`, `/queue/:id`, `/history`, `/stats`, `/wallet/:address`
+- `GET /api/v1/trading/overview`, `/positions`, `/orders`, `/history`, `/liquidations`, `/asset/:asset`
+- `GET /api/v1/assets`, `/market-data/:symbol`, `/activity`, `/news`
+- `GET /api/v1/keeper/status`, `/paymaster/status`, `/bots/status`

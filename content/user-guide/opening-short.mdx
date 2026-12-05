@@ -1,0 +1,12 @@
+---
+title: Opening a SHORT Position
+description: Current status of SHORT trading on Brokex V1.
+---
+
+<Callout type="warning" title="Disabled on Base Mainnet V1">
+SHORT trading is **disabled** in the current Base Mainnet V1 deployment (`shortEnabled = false`, `maxShortBorrowBps = 0`). Attempting to open a short position reverts on-chain with `ShortNotEnabled()`.
+</Callout>
+
+## Why is SHORT Disabled in V1?
+
+`ShortManager` (`0x9Dbc429A4E0B5C45F6b1Df10fD6eD496028148b2`) is deployed to preserve the 5-contract architecture, but V1 is launched in **LONG-ONLY** mode to focus liquidity and risk management on `NVDAc` long positions.

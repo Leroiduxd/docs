@@ -1,0 +1,16 @@
+---
+title: Protocol Overview
+description: High-level summary of Brokex's five core contracts and capital flows.
+---
+
+## Five-Contract Architecture
+
+Brokex V1 consists of five core smart contracts deployed on Base Mainnet:
+
+1. **`BrokexRegistry`**: Central configuration, role management (`Ownable2Step` + `operator` + `treasury`), market parameters, and Unified Mode A oracle view. Holds zero user or LP funds.
+2. **`BrokexRouter`**: Single user entry point for all trading actions and the only contract traders approve for USDC. Also escrows limit-open margins and reserves close-order shares.
+3. **`BrokexVault`**: ERC-4626 LP vault (`brkUSDC`, 9 decimals) that lends USDC to `LongManager` and manages the strict FIFO withdrawal queue.
+4. **`LongManager`**: Manages cumulative per-`(trader, asset)` long positions, physical `NVDAc` custody, Aerodrome CL swaps, and the global `RAY` (`1e27`) debt index.
+5. **`ShortManager`**: Deployed to preserve 5-contract wiring, but **disabled** on Base Mainnet V1 (`shortEnabled = false`).
+
+<LongLifecycleDiagram />

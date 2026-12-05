@@ -1,0 +1,15 @@
+---
+title: Nasdaq vs Aerodrome
+description: Comparison of Aerodrome CL prices against Yahoo Finance TradFi reference prices.
+---
+
+<PriceOverlayChart defaultAsset="NVDA" defaultMode="5m" />
+
+On the 5m on-chain swap grid (`9d_5m_swaps`), Aerodrome `sqrtPriceX96` spot prices track simultaneous Yahoo Finance 5m prints tightly:
+- **NVDAc**: Median `0.0764%`, Mean `0.0942%`, P95 `0.2119%`, Max `1.1710%` (`n=721`).
+- **AAPLc**: Median `0.0383%`, Mean `0.0465%`, P95 `0.1097%`, Max `0.6328%` (`n=580`).
+- **MSFTc**: Median `0.0459%`, Mean `0.0609%`, P95 `0.1672%`, Max `0.3732%` (`n=573`).
+
+On the 83-day 1h grid (`891` live hours), median spreads are `~0.27%–0.28%` due to 1h candle timestamp alignment.
+
+![9-Day NVDA Price Timeseries](/research/charts/01_price_timeseries_9d_NVDA.png)

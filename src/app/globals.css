@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@font-face {
+  font-family: "pplxSans";
+  src: url("/fonts/Curious-Sans-1.002-VF.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "pplxSansMono";
+  src: url("/fonts/Curious-Mono-1.002-VF.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "pplxCodeMono";
+  src: url("/fonts/Geist-Mono-NF-3.5.1-Regular.woff2") format("woff2");
+  font-weight: 100 450;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "pplxCodeMono";
+  src: url("/fonts/Geist-Mono-NF-3.5.1-Medium.woff2") format("woff2");
+  font-weight: 451 550;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "pplxCodeMono";
+  src: url("/fonts/Geist-Mono-NF-3.5.1-SemiBold.woff2") format("woff2");
+  font-weight: 551 900;
+  font-display: swap;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-page: #15171b;
+  --bg-canvas: #101216;
+  --surface-1: #1b1d21;
+  --surface-2: #212327;
+  --surface-3: #27292d;
+  --separator: rgba(255, 255, 255, 0.08);
+  --separator-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.68);
+  --text-tertiary: rgba(255, 255, 255, 0.45);
+  --accent: #ffffff;
+  --accent-hover: #e8e8e6;
+  --accent-subtle: rgba(255, 255, 255, 0.08);
+  --accent-border: rgba(255, 255, 255, 0.24);
+  --positive: #ffffff;
+  --positive-bg: rgba(255, 255, 255, 0.09);
+  --positive-border: rgba(255, 255, 255, 0.2);
+  --negative: rgba(255, 255, 255, 0.85);
+  --negative-bg: rgba(255, 255, 255, 0.07);
+  --negative-border: rgba(255, 255, 255, 0.18);
+  --warning: rgba(255, 255, 255, 0.85);
+  --warning-bg: rgba(255, 255, 255, 0.07);
+  --warning-border: rgba(255, 255, 255, 0.18);
+  --code-bg: #101216;
+  --dot-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] {
+  --bg-page: #f7f7f5;
+  --bg-canvas: #ffffff;
+  --surface-1: #ffffff;
+  --surface-2: #f1f2ef;
+  --surface-3: #e5e6e2;
+  --separator: rgba(16, 18, 22, 0.07);
+  --separator-strong: rgba(16, 18, 22, 0.14);
+  --text-primary: #15171b;
+  --text-secondary: rgba(21, 23, 27, 0.66);
+  --text-tertiary: rgba(21, 23, 27, 0.46);
+  --accent: #0e8a9b;
+  --accent-hover: #0a6e7c;
+  --accent-subtle: rgba(14, 138, 155, 0.1);
+  --accent-border: rgba(14, 138, 155, 0.28);
+  --positive: #397d3a;
+  --positive-bg: rgba(57, 125, 58, 0.1);
+  --positive-border: rgba(57, 125, 58, 0.25);
+  --negative: #c24651;
+  --negative-bg: rgba(194, 70, 81, 0.1);
+  --negative-border: rgba(194, 70, 81, 0.25);
+  --warning: #b37a18;
+  --warning-bg: rgba(179, 122, 24, 0.1);
+  --warning-border: rgba(179, 122, 24, 0.25);
+  --code-bg: #f1f2ef;
+  --dot-color: rgba(16, 18, 22, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "pplxSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+.font-mono-num,
+.tabular-nums {
+  font-family: "pplxSansMono", "pplxCodeMono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-dot-bg {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--separator-strong);
+  border-radius: 9999px;
+}
+
+/* Editorial MDX Prose — Brokex Terminal Precision */
+.docs-prose {
+  color: var(--text-secondary);
+  line-height: 1.72;
+  font-size: 0.9375rem;
+}
+
+.docs-prose h1 {
+  color: var(--text-primary);
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 0.625rem;
+}
+
+.docs-prose h2 {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--separator);
+  scroll-margin-top: 4.5rem;
+}
+
+.docs-prose h3 {
+  color: var(--text-primary);
+  font-size: 1.025rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.docs-prose p {
+  margin-bottom: 0.95rem;
+}
+
+.docs-prose ul,
+.docs-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.35rem;
+}
+
+.docs-prose ul {
+  list-style-type: disc;
+}
+
+.docs-prose ol {
+  list-style-type: decimal;
+}
+
+.docs-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.docs-prose a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 140ms ease;
+}
+
+.docs-prose a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.docs-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.docs-prose code:not(pre code) {
+  background-color: var(--surface-2);
+  border: 1px solid var(--separator);
+  color: var(--text-primary);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.82em;
+  font-family: "pplxCodeMono", ui-monospace, monospace;
+}
+
+.docs-prose pre {
+  background-color: var(--code-bg) !important;
+  border: 1px solid var(--separator);
+  border-radius: 0.75rem;
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  margin-bottom: 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  font-family: "pplxCodeMono", ui-monospace, monospace;
+}
+
+.docs-prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 0;
+  font-size: 0.84rem;
+}
+
+.docs-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+  max-width: 100%;
+}
+
+.docs-prose th {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--separator);
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: var(--surface-2);
+}
+
+.docs-prose td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--separator);
+  color: var(--text-secondary);
+}
+
+.docs-prose tr:last-child td {
+  border-bottom: none;
+}
+
+.docs-prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 1.25rem 0;
+  color: var(--text-secondary);
+}
+
+.docs-prose img {
+  border-radius: 0.75rem;
+  border: 1px solid var(--separator);
+  margin: 1.25rem 0;
+}

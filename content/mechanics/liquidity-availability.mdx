@@ -1,0 +1,11 @@
+---
+title: Liquidity Availability
+description: How available liquidity for new LONGs is bounded by FIFO reserves.
+---
+
+```solidity
+instantLiquid = idle + min(aaveSuppliedAssets(), hubLiquidity)
+availableForNewLongs = max(0, instantLiquid - queuedWithdrawalAssets())
+```
+
+`queuedWithdrawalAssets()` is rounded **Up** (`Ceil`) so pending LP withdrawals are never under-reserved.

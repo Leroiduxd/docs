@@ -1,0 +1,12 @@
+---
+title: Oracle Reliability
+description: Chainlink update frequency, response lag, and why Brokex uses Mode A.
+---
+
+<ChainlinkLagChart />
+
+- **NVDA Chainlink Std**: Median inter-update `1,201s` (`20.0` min), max `280,578s` (`77.9h`).
+- **NVDA Chainlink 24/7**: Median inter-update `721s` (`12.0` min), but exhibited late-November market-hours staleness (`1.00%` median spread vs Yahoo Live).
+- This empirically justifies Brokex's **Mode A** design: Aerodrome 300s TWAP is the mandatory risk price, and stale Chainlink rounds (`> 86,400s`) are ignored.
+
+![Chainlink Lag and Staleness](/research/charts/04_chainlink_lag_and_staleness.png)

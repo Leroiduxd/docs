@@ -1,0 +1,10 @@
+---
+title: LP Token Mechanics
+description: ERC-4626 brkUSDC share pricing and inflation attack protection.
+---
+
+`BrokexVault` inherits OpenZeppelin v5 `ERC4626` with `_decimalsOffset() = 3`:
+- **USDC decimals**: `6` | **`brkUSDC` decimals**: `9` (`1,000x` virtual offset).
+- **Deposit**: shares rounded **Down** (`Floor`).
+- **Withdraw**: shares rounded **Up** (`Ceil`).
+- This virtual offset makes ERC-4626 first-depositor inflation attacks economically infeasible.

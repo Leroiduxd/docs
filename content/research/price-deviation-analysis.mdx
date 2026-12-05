@@ -1,0 +1,14 @@
+---
+title: Price Deviation Analysis
+description: Distribution, percentiles, and duration of price divergence episodes.
+---
+
+<SpreadPercentileChart />
+
+<PriceOverlayChart defaultAsset="AAPL" defaultMode="5m" />
+
+## Divergence Episode Durations (`csv/divergence_durations.csv`)
+
+- **NVDA (`Aero vs Chainlink`)**: `366` episodes `>0.5%` (mean `138.9` min, median `60` min, max `1,440` min = 24h) and `35` episodes `>2.0%` (max `900` min).
+- **AAPL (`Aero vs Chainlink`)**: `304` episodes `>0.5%` (mean `166.2` min, max `5,880` min = 98h) and `19` episodes `>2.0%`.
+- **MSFT (`Aero vs Chainlink`)**: `339` episodes `>0.5%` (mean `187.4` min, max `6,780` min = 113h) and `39` episodes `>2.0%`.

@@ -1,0 +1,8 @@
+---
+title: Withdrawal Queue
+description: Strict FIFO queue mechanics in BrokexVault.sol.
+---
+
+<FifoQueueDiagram />
+
+`processWithdrawals(maxRequests)` (`1 <= maxRequests <= 50`) settles `queueHead` strictly in order, burning `brkUSDC` and transferring USDC (or crediting `claimableUsdc` on transfer failure).

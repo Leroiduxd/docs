@@ -1,0 +1,6 @@
+---
+title: Order Execution
+description: On-chain Limit, Stop-Loss, and Take-Profit order lifecycle.
+---
+
+Orders are stored in `BrokexRouter` and executed permissionlessly by Keepers via `executeOrder(orderId, minOutOrMaxIn)`. Close orders use **adaptive sizing** (`min(order.amount, currentShares)`) and `positionEpoch` validation to prevent stale-order replay.

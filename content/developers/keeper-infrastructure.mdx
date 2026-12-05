@@ -1,0 +1,8 @@
+---
+title: Keeper Infrastructure
+description: OrderExecutor, LongLiquidation, and FifoKeeper workers in DIRECT and PAYMASTER modes.
+---
+
+<KeeperInfrastructureDiagram />
+
+Both **`DIRECT`** (EOA with serialized nonces and L1/L2 gas guards) and **`PAYMASTER`** (Coinbase Smart Account v1.1 + CDP Bundler/Paymaster) execution modes are implemented in `src/keeper/`, strictly allowlisted to `BrokexRouter.executeOrder`, `LongManager.liquidateLong`, and `BrokexVault.processWithdrawals`.

@@ -1,0 +1,8 @@
+---
+title: Slippage Settings
+description: Understanding slippage tolerance, price impact, and oracle deviation guards.
+---
+
+- **Slippage Tolerance**: The minimum USDC output (`minUsdcOut`) or minimum shares (`minSharesOut`) you accept on a swap.
+- **Price Impact**: Difference between the pool's current spot price and your average execution price due to trade size vs. active tick liquidity.
+- **Oracle Deviation Guard**: `BrokexRegistry` enforces `maxDeviationBps = 200` (`2.00%`) between your swap execution price and the fresh Chainlink reference price.

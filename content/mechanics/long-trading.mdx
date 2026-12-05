@@ -1,0 +1,14 @@
+---
+title: LONG Trading
+description: Exact mechanics, formulas, and numerical example for leveraged LONG positions.
+---
+
+<LongLifecycleDiagram />
+
+## Formulas (`LongManager.sol`)
+
+- `borrowedUsdc = Math.mulDiv(marginUsdc, leverageBps - BPS, BPS)` (floor)
+- `grossNotional = marginUsdc + borrowedUsdc`
+- `openFee = Math.mulDiv(grossNotional, fc.longOpenFeeBps, BPS)` (floor; requires `marginUsdc > openFee`)
+- `newDebtShares = Math.mulDiv(borrowedUsdc, RAY, idx, Math.Rounding.Ceil)`
+- **Open LTV Check**: `Math.mulDiv(posDebtUsdc, BPS, posValueUsdc) <= cfg.longMaxLtvBps` (`6000` bps = `60%`).

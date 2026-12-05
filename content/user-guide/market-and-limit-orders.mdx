@@ -1,0 +1,7 @@
+---
+title: Market and Limit Orders
+description: Immediate execution vs. on-chain escrowed Limit Open orders.
+---
+
+- **Market Orders**: Execute immediately against the Aerodrome CL pool.
+- **Limit Open Orders**: You escrow your gross USDC margin in `BrokexRouter.createLimitOpenOrder`. When the Aerodrome TWAP / market price reaches your trigger, a permissionless **Keeper** executes the order via `BrokexRouter.executeOrder`. You can cancel anytime via `cancelOrder` to reclaim your escrowed USDC.

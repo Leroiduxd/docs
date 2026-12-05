@@ -1,0 +1,12 @@
+---
+title: Understanding Liquidation
+description: How liquidation price, LTV, and health factor are calculated.
+---
+
+## When Does Liquidation Occur?
+
+A LONG position becomes liquidatable when its **Health Factor** drops below `1.0` (`1e18`), which occurs when:
+$$\text{LTV} = \frac{\text{Total Debt (USDC)}}{\text{Position Value (USDC)}} > 80\%$$
+
+- **0% Liquidation Penalty**: Brokex charges **no extra liquidation penalty**. Any remaining equity after repaying Vault debt and the `0.10%` close fee is returned to the trader.
+- **Max Liquidation Slippage**: Protected by a `5.00%` (`500` bps) bound relative to the 300s TWAP.

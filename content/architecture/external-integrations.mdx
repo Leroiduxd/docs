@@ -1,0 +1,8 @@
+---
+title: External Integrations
+description: Aerodrome Slipstream CL, Chainlink 24/7 Data Feeds, and Aave V4 (disabled).
+---
+
+- **Aerodrome Slipstream CL (`NVDAc/USDC`)**: `0x853F5f1B92b16714Fe6CDA67CAad0856B83C7ab9` (`tickSpacing = 10`, `fee = 500`, `observationCardinality = 8000`). Used for all spot swaps and 300s TWAP.
+- **Chainlink NVDA 24/7 Feed**: `0x48D9731AF6cc55b879FE76a4Bd1A6c2C0bDaf944` (`decimals = 8`). Used as a `2.00%` deviation guard when fresh (`<= 86,400s`).
+- **Aave V4 Spoke/Hub**: **Disabled** in V1 (`globalAaveEnabled = false`, `aaveSpoke = address(0)`).

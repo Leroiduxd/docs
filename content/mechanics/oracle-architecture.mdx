@@ -1,0 +1,8 @@
+---
+title: Oracle Architecture
+description: Unified Mode A Oracle combining Aerodrome 300s TWAP and Chainlink 24/7.
+---
+
+<OracleArchitectureDiagram />
+
+`OracleLib.getRiskPrice18(cfg)` requires a valid Aerodrome `300s` TWAP. If Chainlink is fresh (`block.timestamp - updatedAt <= 86400`), it verifies `|TWAP - CL| / CL <= 200 bps` (`2.00%`). Stale Chainlink rounds are gracefully ignored so US market closures never block liquidations or closes.

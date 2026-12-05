@@ -1,0 +1,16 @@
+---
+title: BrokexRegistry
+description: Central configuration, role management, and Unified Mode A oracle view.
+---
+
+<ContractCard
+  name="BrokexRegistry"
+  address="0x9fF053AD0A45AD2E237bc7E203eaa272D231F298"
+  txHash="0x303647ac845b22c90d8e669ecdf6ac088d4c5e6c52a23b0a67e1af421f0b6ae3"
+  block="65954244"
+  sourcePath="brokex-v1/src/BrokexRegistry.sol"
+  responsibilities="Central configuration, Ownable2Step + operator + treasury roles, market registry (max 32 assets), and Unified Mode A oracle view."
+  status="Live"
+/>
+
+`BrokexRegistry` holds **zero** user or LP funds. It validates all risk bounds (`_validateRiskBounds`), oracle parameters (`_validateOracleParams`), fee configs, and long rate configs.

@@ -1,0 +1,10 @@
+---
+title: Permissions and Access Control
+description: Owner, Operator, contract-to-contract, and permissionless Keeper roles.
+---
+
+| Role | Address / Mechanism | Permissions |
+|---|---|---|
+| **Owner** | `0x22249D0e6c013aa6d7E183b56e9f31835c763Ce6` (`Ownable2Step` Ledger) | Registry config, pause, `claimRevenue()` to `treasury`, `forceClose` |
+| **Operator** | `0x0000...0000` (Unassigned) | Only `forceCloseLong` / `forceCloseShort` |
+| **Permissionless** | Any EOA / Keeper | `executeOrder`, `liquidateLong`, `processWithdrawals`, `accrueLongInterest` |

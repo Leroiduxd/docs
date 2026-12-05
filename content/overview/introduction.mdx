@@ -1,0 +1,21 @@
+---
+title: Introduction to Brokex
+description: Decentralized margin trading for spot-backed tokenized equities on Base Mainnet.
+---
+
+<Callout type="info" title="Base Mainnet V1 LONG-ONLY Status">
+Brokex V1 is deployed on **Base Mainnet (Chain ID 8453)** in **LONG-ONLY** mode for **NVDAc** (`1.0x–2.0x` leverage). Short trading (`ShortManager`) and Aave V4 integration are deployed/wired in the contracts but **disabled** on-chain.
+</Callout>
+
+## What is Brokex?
+
+**Brokex** is a decentralized margin trading protocol for **tokenized US equities** on Base. Unlike synthetic perpetual exchanges that rely on virtual AMMs or off-chain order books, every leveraged position on Brokex is backed by **real tokenized equity shares** purchased directly on **Aerodrome Concentrated Liquidity (Slipstream)** pools and held in on-chain custody by `LongManager`.
+
+## Core Capabilities
+
+- **Spot-Backed Leverage (`1.0x–2.0x`)**: Traders deposit USDC margin into `BrokexRouter`, borrow additional USDC from `BrokexVault`, and execute an atomic swap on Aerodrome CL to acquire tokenized equity (`NVDAc`).
+- **ERC-4626 Liquidity Vault (`brkUSDC`)**: Liquidity providers deposit USDC into `BrokexVault` to earn **50% of trading fees** and **100% of borrowing interest** paid by leveraged traders.
+- **On-Chain Limit, Stop-Loss & Take-Profit Orders**: Permissionless keeper bots execute conditional orders via `BrokexRouter.executeOrder`.
+- **Unified Mode A Oracle**: Combines Aerodrome's 300-second TWAP with a Chainlink 24/7 reference price guard (`maxDeviationBps = 200`, or 2.00%).
+
+<ProtocolArchitectureDiagram />

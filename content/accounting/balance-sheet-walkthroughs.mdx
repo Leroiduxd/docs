@@ -1,0 +1,9 @@
+---
+title: Balance Sheet Walkthroughs
+description: Step-by-step balance sheet evolution for Vault, LongManager, and Trader.
+---
+
+1. **LP Deposits 10,000 USDC**: Vault `idle = 10,000`, `NAV = 10,000`, `brkUSDC = 10,000`.
+2. **Trader Opens 2x Long (1,000 Margin)**: Vault `idle = 9,000`, `longDebt = 1,000`, `NAV = 10,000 + 1.00 LP fee = 10,001`.
+3. **Interest Accrues (10 USDC)**: Vault `longDebt = 1,010`, `NAV = 10,011`.
+4. **Trader Closes at +10%**: Vault receives `1,010` debt + `1.10` LP close fee; `idle = 10,012.10`.

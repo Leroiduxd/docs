@@ -1,0 +1,12 @@
+---
+title: Liquidation Engine
+description: Health factor, liquidation price, and bounded-slippage execution.
+---
+
+<LiquidationLifecycleDiagram />
+
+## Long Health (`LongManager.getLongHealth`)
+
+- `healthFactorWad = Math.mulDiv(positionValueUsdc * 8000, WAD, totalDebtUsdc * 10000)`
+- `liquidatable = healthFactorWad < WAD` (i.e., `LTV > 80%`).
+- `liquidationPrice18 = Math.mulDiv(totalDebtUsdc * 10000, 1e20, pos.shares * 8000, Ceil)` (for `NVDAc` 8 decimals).

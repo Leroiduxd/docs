@@ -1,0 +1,6 @@
+---
+title: Stress Testing
+description: High-volume state-transition and edge-case stress testing.
+---
+
+Verified in `BrokexMassiveSimulation.t.sol` (`62` tests) and `BrokexAccountingStress.t.sol` (`25` tests) using `SimEngine.sol` to check 12-field revert atomicity, global USDC conservation (`<= 20 wei`), and `maxNavGap == 0`.

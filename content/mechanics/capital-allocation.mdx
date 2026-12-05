@@ -1,0 +1,8 @@
+---
+title: Capital Allocation
+description: How USDC is allocated across Idle Vault, Long Loans, and FIFO Reserves.
+---
+
+<VaultCapitalFlowsDiagram />
+
+In V1 (`globalAaveEnabled = false`), 100% of Vault liquidity is either **Idle USDC** in `BrokexVault` or **Long Debt Receivables** lent to `LongManager`.

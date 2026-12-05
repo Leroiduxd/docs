@@ -1,0 +1,11 @@
+---
+title: Understanding the Withdrawal Queue
+description: How strict FIFO ordering and partial fills protect LPs.
+---
+
+<FifoQueueDiagram />
+
+1. **Strict Priority**: `queueHead` is always settled before any later request.
+2. **Ring-Fenced Liquidity**: Queued withdrawal reserves (`queuedWithdrawalAssets()`) **cannot** be borrowed by new LONG positions.
+3. **Partial Fills**: If `idle < assetsOwed` at `queueHead`, the head receives a partial payout and the loop stops until more USDC is repaid.
+4. **Blacklist Fallback**: If a direct USDC `transfer` fails, funds are credited to `claimableUsdc[owner]` for manual `claimWithdrawal()`.

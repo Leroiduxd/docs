@@ -1,0 +1,13 @@
+---
+title: Interest Rate Model
+description: Kinked utilization-based borrow APR and global RAY debt index.
+---
+
+<InterestRateCurveDiagram />
+
+## Kinked APR Formula (`LongManager.currentLongAprBps()`)
+
+- For `utilBps <= 8000` (80%):
+  $$\text{aprBps} = 200 + \left\lfloor \frac{(800 - 200) \cdot \text{utilBps}}{8000} \right\rfloor$$
+- For `utilBps > 8000`:
+  $$\text{aprBps} = 800 + \left\lfloor \frac{(4000 - 800) \cdot (\text{utilBps} - 8000)}{10000 - 8000} \right\rfloor$$

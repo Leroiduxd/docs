@@ -1,0 +1,6 @@
+---
+title: WebSocket API
+description: Real-time WebSocket stream at /ws with 17 event topics.
+---
+
+Connect to `GET /ws`. Send `{"action": "subscribe", "topics": ["vault:update", "position:update"]}` to filter, or `"*"` for all 17 topics (`vault:update`, `fifo:update`, `position:update`, `order:new`, `order:executed`, `order:cancelled`, `liquidation:new`, `activity:new`, `market:quote:update`, `market:pool:update`, `news:new`, `news:alert`, `keeper:status`, `paymaster:status`, `paymaster:operation`, `bot:status`, `system:health`).

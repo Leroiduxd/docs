@@ -1,0 +1,15 @@
+---
+title: Security Overview
+description: Internal security review methodology, Foundry test metrics, and audit status.
+---
+
+<Callout type="warning" title="External Audit Status">
+Brokex V1 has **NOT** received an independent external security audit. All security artifacts are **Internal Security Reviews** and Foundry test/invariant suites.
+</Callout>
+
+## Security Dashboard
+
+- **Total Foundry Test & Invariant Functions**: `202` across `17` `.t.sol` files (`180` in `test/` + `22` in `security/`).
+- **Adversarial Suite (`security/execution.log`)**: `21 / 21 PASS` (`+1` BRX-01 regression test added in commit `ea11b83`).
+- **Core Suite (`TESTING.md`)**: `42 / 42 PASS, 0 FAIL, 0 SKIP`.
+- **Static Analysis (`SECURITY.md`)**: Solc `0.8.24` builds with `0` warnings; `0` `tx.origin`, `selfdestruct`, `delegatecall`, or inline `assembly`. (`slither` and `aderyn` were not run locally.)

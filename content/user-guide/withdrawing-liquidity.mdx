@@ -1,0 +1,7 @@
+---
+title: Withdrawing Liquidity
+description: Instant withdrawals vs. the FIFO withdrawal queue.
+---
+
+- **Instant Withdrawal**: Available via `BrokexVault.withdraw` / `redeem` **only when the FIFO queue is empty** (`totalQueuedShares == 0`) and sufficient idle USDC is available.
+- **FIFO Queue (`requestRedeem`)**: When utilization is high or a queue exists, submit a `requestRedeem(shares)` request to enter the strict First-In, First-Out queue.

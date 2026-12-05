@@ -1,0 +1,15 @@
+---
+title: Current Deployment Status
+description: Live vs. disabled functionality on Base Mainnet V1.
+---
+
+## Feature Matrix (Base Mainnet Chain ID 8453)
+
+| Feature | Status | Details |
+|---|---|---|
+| **LONG Trading (`NVDAc`)** | **Live** | `1.0x–2.0x` leverage, `0.10%` open/close fee, `2%–8%–40%` borrow APR |
+| **ERC-4626 LP Vault (`brkUSDC`)** | **Live** | Deposits, instant withdrawals (when queue empty), FIFO queue |
+| **Limit / SL / TP Orders (LONG)** | **Live** | On-chain escrow in `BrokexRouter`, executed by Keepers |
+| **SHORT Trading (`ShortManager`)** | **Disabled** | `shortEnabled = false`, `maxShortBorrowBps = 0`; reverts `ShortNotEnabled()` |
+| **Aave V4 Yield Integration** | **Disabled** | `globalAaveEnabled = false`, `aaveSpoke = address(0)` |
+| **External Security Audit** | **None** | Internal security reviews & 202 Foundry tests only |

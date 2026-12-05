@@ -1,0 +1,12 @@
+---
+title: Closing Positions
+description: Partial and full position closes and the settlement waterfall.
+---
+
+## Settlement Waterfall
+
+When you close a LONG position (partially or 100%):
+1. `LongManager` swaps your `NVDAc` shares for USDC on Aerodrome CL.
+2. **Repay Vault Debt**: Principal + accrued interest is repaid to `BrokexVault`.
+3. **Close Fee (`0.10%`)**: Deducted from remaining USDC (`50%` BROKEX, `50%` LP Vault).
+4. **Trader Payout**: Remaining USDC is sent directly to your wallet.

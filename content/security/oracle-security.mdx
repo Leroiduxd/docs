@@ -1,0 +1,6 @@
+---
+title: Oracle Security
+description: TWAP manipulation resistance and stale Chainlink handling.
+---
+
+`OracleLib` uses Aerodrome `300s` TWAP as the mandatory risk price and cross-checks against Chainlink (`<= 2.00%` deviation) when Chainlink is fresh (`<= 86,400s`).

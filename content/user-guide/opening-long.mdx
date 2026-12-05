@@ -1,0 +1,23 @@
+---
+title: Opening a LONG Position
+description: How to open a 1.0x–2.0x leveraged LONG position on NVDAc.
+---
+
+## Step-by-Step Guide
+
+1. Navigate to **`/trade`** and select **`NVDAc`** in the `MarketHeader`.
+2. In the **`OrderPanel`**, select **Open** → **LONG**.
+3. Choose **MARKET** (immediate execution) or **LIMIT**.
+4. Enter your **Margin** in USDC and select **Leverage** (`1.0x` to `2.0x`).
+5. Review the **Order Summary**:
+   - **Trading Fee**: `0.10%` of gross notional (`margin + borrowed`).
+   - **Borrowing Interest**: Dynamic APR (`2%–40%` depending on vault utilization).
+   - **Slippage Tolerance**: Protects against price impact on Aerodrome CL.
+6. Click **Open Long** and confirm in your wallet.
+
+## Numerical Example
+
+- **Margin**: `1,000 USDC` | **Leverage**: `2.0x`
+- **Borrowed USDC**: `1,000 USDC` | **Gross Notional**: `2,000 USDC`
+- **Open Fee (`0.10%`)**: `2.00 USDC` (`1.00 USDC` to BROKEX, `1.00 USDC` to LP Vault)
+- **Swapped on Aerodrome**: `1,998 USDC` → `NVDAc` shares held by `LongManager`.

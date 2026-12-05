@@ -1,0 +1,8 @@
+---
+title: SHORT Trading
+description: Implemented short mechanics in ShortManager.sol (currently disabled in V1).
+---
+
+<ShortLifecycleDiagram />
+
+In `ShortManager.sol`, opening a short borrows physical shares from `LongManager` (capped by `maxShortBorrowBps`), executes an Exact-Output swap on Aerodrome CL, and holds `(margin - openFee) + usdcProceeds` as isolated collateral. **Currently disabled (`shortEnabled = false`).**
